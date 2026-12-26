@@ -51,12 +51,14 @@ AAPL_Stock_Price_Forecasting/
    | Model | MAE | RMSE | Observation |
    |--------|------|------|--------------|
    | ARIMA(2, 2, 3) | 14.6883 | 17.9199 | Stable but lags during sharp changes |
-   | LSTM | 6.2073 | 7.7119 | Tracks volatility and adapts faster |
+   | LSTM | 6.2073 | 7.7119 | Predicts one day ahead from the previous 60 days of real prices |
+
+**These scores are not a like-for-like comparison.** ARIMA forecast all 353 test days in one go, while the LSTM predicted one day at a time using real prices up to the day before. The LSTM's task was easier, so its lower error does not show that it is the better model.
 
 ---
 
 ## Key Insights
-- **LSTM** outperformed ARIMA/SARIMA with ~2.5× lower RMSE.  
+- **LSTM** had a lower error than ARIMA, but on an easier next-day task (see the note above).  
 - **ARIMA/SARIMA** captured long-term trends but missed short-term swings.  
 - Both flatten when forecasting beyond 6 months — highlighting uncertainty.  
 - A **Hybrid ARIMA–LSTM** could combine interpretability and adaptability.
@@ -69,6 +71,7 @@ Pandas • NumPy • Statsmodels • TensorFlow/Keras • Scikit-learn • Matpl
 ---
 
 ## Future Work
+- Compare both models on the same next-day task, with a simple "same as yesterday" baseline  
 - Implement a **Hybrid ARIMA–LSTM** model  
 - Add market indicators like trading volume or sentiment  
 - Explore **Transformer-based** time series architectures  
